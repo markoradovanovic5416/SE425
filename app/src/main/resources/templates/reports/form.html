@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Нова пријава</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container page">
+    <h1>Нова пријава</h1>
+    <p>Опишите квар и наведите где се налази.</p>
+    <form class="report-form" th:action="@{/prijave}" th:object="${reportForm}" method="post">
+        <div class="form-error" role="alert" th:if="${#fields.hasErrors('*')}">Проверите означена поља.</div>
+        <label for="title">Назив квара</label>
+        <input id="title" type="text" th:field="*{title}" required minlength="5" maxlength="100"
+               th:attr="aria-invalid=${#fields.hasErrors('title')}" aria-describedby="title-error">
+        <p id="title-error" class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+        <label for="location">Локација</label>
+        <input id="location" type="text" th:field="*{location}" required minlength="2" maxlength="150"
+               th:attr="aria-invalid=${#fields.hasErrors('location')}" aria-describedby="location-error">
+        <p id="location-error" class="field-error" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></p>
+        <label for="description">Опис проблема</label>
+        <textarea id="description" th:field="*{description}" rows="6" required minlength="10" maxlength="2000"
+                  th:attr="aria-invalid=${#fields.hasErrors('description')}" aria-describedby="description-error"></textarea>
+        <p id="description-error" class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+        <div class="actions">
+            <button class="button" type="submit">Поднеси пријаву</button>
+            <a th:href="@{/prijave}">Одустани</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

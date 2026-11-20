@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Све пријаве</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header th:replace="~{fragments/header :: header}"></header>
+<main class="container page">
+    <div class="page-heading">
+        <h1>Све пријаве</h1>
+        <a class="button" th:href="@{/prijave/nova}">Пријави квар</a>
+    </div>
+    <section class="empty-state" th:if="${#lists.isEmpty(reports)}">
+        <h2>Нема пријава за приказ</h2>
+        <p>Пријаве се приказују од најновије ка најстаријој.</p>
+    </section>
+    <div class="report-list" th:unless="${#lists.isEmpty(reports)}">
+        <article class="report-card" th:each="report : ${reports}">
+            <div class="report-meta">
+                <span th:text="|Пријава #${report.id}|"></span>
+                <span class="badge">Пријављено</span>
+            </div>
+            <h2><a th:href="@{/prijave/{id}(id=${report.id})}" th:text="${report.title}"></a></h2>
+            <p th:text="${report.location}"></p>
+            <div class="report-meta">
+                <span th:text="${report.createdAtText}"></span>
+                <span>Приоритет: средњи</span>
+            </div>
+        </article>
+    </div>
+</main>
+</body>
+</html>

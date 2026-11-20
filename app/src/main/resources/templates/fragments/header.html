@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="header">
+    <div class="container">
+        <p class="building">Стамбена заједница</p>
+        <a class="site-name" th:href="@{/}">Пријава и праћење кварова</a>
+        <nav aria-label="Главна навигација">
+            <a th:href="@{/}">Почетна</a>
+            <a th:href="@{/prijave}">Све пријаве</a>
+            <a th:href="@{/prijave/nova}">Нова пријава</a>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

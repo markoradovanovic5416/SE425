@@ -7,25 +7,24 @@
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
-<header class="site-header">
-    <div class="container">
-        <p class="building" th:text="${buildingName}">Стамбена заједница</p>
-        <p class="site-name">Пријава и праћење кварова</p>
-    </div>
-</header>
+<header th:replace="~{fragments/header :: header}"></header>
 <main class="container">
     <section class="intro" aria-labelledby="welcome-title">
-        <h1 id="welcome-title">Проблеми у згради на једном месту</h1>
+        <h1 id="welcome-title">Пријава кварова у згради</h1>
         <p>Пријавите квар у заједничким просторијама и пратите његово решавање.</p>
+        <div class="actions">
+            <a class="button" th:href="@{/prijave/nova}">Пријави квар</a>
+            <a th:href="@{/prijave}">Прегледај пријаве</a>
+        </div>
     </section>
     <div class="roles">
         <section aria-labelledby="residents-title">
             <h2 id="residents-title">Станари</h2>
-            <p>Подношење нове пријаве, преглед проблема у згради и праћење сопствених пријава.</p>
+            <p>Станари могу да пријаве квар и прате статус пријава у згради.</p>
         </section>
         <section aria-labelledby="manager-title">
             <h2 id="manager-title">Управник</h2>
-            <p>Преглед пријава, одређивање приоритета и ажурирање статуса решавања.</p>
+            <p>Управник прегледа пријаве, одређује њихов приоритет и мења статус.</p>
         </section>
     </div>
 </main>

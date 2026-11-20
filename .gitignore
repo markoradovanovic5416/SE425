@@ -1,0 +1,18 @@
+# Local build and working files
+.cache/
+starter.zip
+documentation/qa/
+documentation/*edit-report.txt
+documentation/__pycache__/
+
+# Application output and local configuration
+**/target/
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-local.yml
+*.log

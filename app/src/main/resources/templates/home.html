@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="sr-Cyrl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Пријава кварова</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <p class="building" th:text="${buildingName}">Стамбена заједница</p>
+        <p class="site-name">Пријава и праћење кварова</p>
+    </div>
+</header>
+<main class="container">
+    <section class="intro" aria-labelledby="welcome-title">
+        <h1 id="welcome-title">Проблеми у згради на једном месту</h1>
+        <p>Пријавите квар у заједничким просторијама и пратите његово решавање.</p>
+    </section>
+    <div class="roles">
+        <section aria-labelledby="residents-title">
+            <h2 id="residents-title">Станари</h2>
+            <p>Подношење нове пријаве, преглед проблема у згради и праћење сопствених пријава.</p>
+        </section>
+        <section aria-labelledby="manager-title">
+            <h2 id="manager-title">Управник</h2>
+            <p>Преглед пријава, одређивање приоритета и ажурирање статуса решавања.</p>
+        </section>
+    </div>
+</main>
+</body>
+</html>

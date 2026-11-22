@@ -32,8 +32,7 @@ public class ReportController {
     }
 
     @PostMapping("/prijave")
-    public String create(@ModelAttribute ReportForm reportForm, BindingResult errors,
-                         RedirectAttributes redirect) {
+    public String create(@ModelAttribute ReportForm reportForm, BindingResult errors, RedirectAttributes redirect) {
         if (reportForm.getTitle().length() < 5 || reportForm.getTitle().length() > 100) {
             errors.rejectValue("title", "length", "Назив треба да садржи од 5 до 100 знакова.");
         }

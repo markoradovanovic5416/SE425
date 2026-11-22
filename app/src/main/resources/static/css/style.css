@@ -36,7 +36,8 @@ h2 { font-size: 22px; margin: 0 0 12px; }
 .badge { background: #e6eee7; color: #214c3d; border-radius: 4px; padding: 3px 10px; }
 .report-form { max-width: 740px; margin-top: 24px; }
 label { display: block; font-weight: bold; margin: 20px 0 6px; }
-input, textarea { display: block; width: 100%; border: 1px solid #85958a; border-radius: 4px; padding: 10px 12px; font: inherit; color: inherit; }
+input, textarea, select { display: block; width: 100%; border: 1px solid #85958a; border-radius: 4px; padding: 10px 12px; font: inherit; color: inherit; }
+.manager-controls { margin-top: 32px; }
 textarea { resize: vertical; }
 [aria-invalid="true"] { border-color: #a02d24; }
 .field-error { color: #a02d24; margin: 4px 0 0; }

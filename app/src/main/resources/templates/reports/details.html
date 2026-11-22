@@ -9,20 +9,43 @@
 <body>
 <header th:replace="~{fragments/header :: header}"></header>
 <main class="container page">
-    <a class="back-link" th:href="@{/prijave}">Назад на све пријаве</a>
+    <a class="back-link" th:if="${managerView == true}" th:href="@{/upravnik}">Назад на управљање пријавама</a>
+    <a class="back-link" th:unless="${managerView == true}" th:href="@{/prijave}">Назад на све пријаве</a>
     <p class="success" role="status" th:if="${success}" th:text="${success}"></p>
+    <p class="form-error" role="alert" th:if="${error}" th:text="${error}"></p>
     <article class="report-details">
         <p class="report-meta" th:text="|Пријава #${report.id}|"></p>
         <h1 th:text="${report.title}"></h1>
         <dl>
             <dt>Локација</dt><dd th:text="${report.location}"></dd>
-            <dt>Статус</dt><dd><span class="badge">Пријављено</span></dd>
-            <dt>Приоритет</dt><dd>Средњи</dd>
+            <dt>Статус</dt><dd><span class="badge" th:text="${report.status}"></span></dd>
+            <dt>Приоритет</dt><dd th:text="${report.priority}"></dd>
             <dt>Време подношења</dt><dd th:text="${report.createdAtText}"></dd>
+            <dt>Последња измена</dt><dd th:text="${report.updatedAtText}"></dd>
         </dl>
         <h2>Опис проблема</h2>
         <p class="description" th:text="${report.description}"></p>
     </article>
+    <section class="manager-controls" th:if="${managerView == true}">
+        <h2>Обрада пријаве</h2>
+        <p th:if="${report.status == 'Решено'}">Пријава је решена и више се не може мењати.</p>
+        <form class="report-form" th:unless="${report.status == 'Решено'}"
+              th:action="@{/upravnik/prijave/{id}(id=${report.id})}" method="post">
+            <label for="status">Статус</label>
+            <select id="status" name="status" required>
+                <option th:if="${report.status == 'Пријављено'}" value="Пријављено" selected>Пријављено</option>
+                <option value="У току" th:selected="${report.status == 'У току'}">У току</option>
+                <option th:if="${report.status == 'У току'}" value="Решено">Решено</option>
+            </select>
+            <label for="priority">Приоритет</label>
+            <select id="priority" name="priority" required>
+                <option value="Низак" th:selected="${report.priority == 'Низак'}">Низак</option>
+                <option value="Средњи" th:selected="${report.priority == 'Средњи'}">Средњи</option>
+                <option value="Висок" th:selected="${report.priority == 'Висок'}">Висок</option>
+            </select>
+            <div class="actions"><button class="button" type="submit">Сачувај измене</button></div>
+        </form>
+    </section>
 </main>
 </body>
 </html>

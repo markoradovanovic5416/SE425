@@ -9,6 +9,9 @@ public class Report {
     private String description;
     private String location;
     private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    private String status = "Пријављено";
+    private String priority = "Средњи";
 
     public Report(long id, String title, String description, String location, LocalDateTime createdAt) {
         this.id = id;
@@ -16,6 +19,7 @@ public class Report {
         this.description = description;
         this.location = location;
         this.createdAt = createdAt;
+        this.updatedAt = createdAt;
     }
 
     public long getId() {
@@ -36,6 +40,30 @@ public class Report {
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public String getUpdatedAtText() {
+        return updatedAt.format(DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm"));
     }
 
     public String getCreatedAtText() {

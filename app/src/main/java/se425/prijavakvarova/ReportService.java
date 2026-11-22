@@ -39,4 +39,38 @@ public class ReportService {
         reports.put(id, report);
         return report;
     }
+
+    public synchronized String update(long id, String status, String priority) {
+        Report report = reports.get(id);
+        if (report == null) {
+            return "Пријава није пронађена.";
+        }
+
+        if (!priority.equals("Низак") && !priority.equals("Средњи") && !priority.equals("Висок")) {
+            return "Изаберите један од понуђених приоритета.";
+        }
+
+        String currentStatus = report.getStatus();
+        if (currentStatus.equals("Решено")) {
+            return "Решена пријава се не може мењати.";
+        }
+
+        boolean allowedStatus = status.equals(currentStatus);
+        if (currentStatus.equals("Пријављено") && status.equals("У току")) {
+            allowedStatus = true;
+        }
+        if (currentStatus.equals("У току") && status.equals("Решено")) {
+            allowedStatus = true;
+        }
+        if (!allowedStatus) {
+            return "Недозвољена промена статуса. Редослед је: „Пријављено“, „У току“, „Решено“.";
+        }
+
+        if (!status.equals(currentStatus) || !priority.equals(report.getPriority())) {
+            report.setStatus(status);
+            report.setPriority(priority);
+            report.setUpdatedAt(LocalDateTime.now());
+        }
+        return null;
+    }
 }

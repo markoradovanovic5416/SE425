@@ -21,13 +21,13 @@
         <article class="report-card" th:each="report : ${reports}">
             <div class="report-meta">
                 <span th:text="|Пријава #${report.id}|"></span>
-                <span class="badge">Пријављено</span>
+                <span class="badge" th:text="${report.status}"></span>
             </div>
             <h2><a th:href="@{/prijave/{id}(id=${report.id})}" th:text="${report.title}"></a></h2>
             <p th:text="${report.location}"></p>
             <div class="report-meta">
                 <span th:text="${report.createdAtText}"></span>
-                <span>Приоритет: средњи</span>
+                <span th:text="|Приоритет: ${report.priority}|"></span>
             </div>
         </article>
     </div>

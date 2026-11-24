@@ -62,6 +62,10 @@ public class Report {
         this.updatedAt = updatedAt;
     }
 
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
     public String getUpdatedAtText() {
         return updatedAt.format(DateTimeFormatter.ofPattern("dd.MM.yyyy. HH:mm"));
     }

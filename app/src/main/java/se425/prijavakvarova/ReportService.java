@@ -2,49 +2,35 @@ package se425.prijavakvarova;
 
 import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicLong;
 
 @Service
 public class ReportService {
-    private final ConcurrentHashMap<Long, Report> reports = new ConcurrentHashMap<>();
-    private final AtomicLong nextId = new AtomicLong();
+    private final ReportRepository reports;
+
+    public ReportService(ReportRepository reports) {
+        this.reports = reports;
+    }
 
     public List<Report> findAll() {
-        List<Report> reportList = new ArrayList<>(reports.values());
-
-        for (int i = 0; i < reportList.size() - 1; i++) {
-            for (int j = i + 1; j < reportList.size(); j++) {
-                if (reportList.get(j).getId() > reportList.get(i).getId()) {
-                    Report temporary = reportList.get(i);
-                    reportList.set(i, reportList.get(j));
-                    reportList.set(j, temporary);
-                }
-            }
-        }
-
-        return reportList;
+        return reports.findAll();
     }
 
     public Optional<Report> findById(long id) {
-        return Optional.ofNullable(reports.get(id));
+        return reports.findById(id);
     }
 
     public Report create(ReportForm form) {
-        long id = nextId.incrementAndGet();
-        Report report = new Report(id, form.getTitle(), form.getDescription(), form.getLocation(), LocalDateTime.now());
-        reports.put(id, report);
-        return report;
+        return reports.create(form);
     }
 
     public synchronized String update(long id, String status, String priority) {
-        Report report = reports.get(id);
-        if (report == null) {
+        Optional<Report> foundReport = reports.findById(id);
+        if (foundReport.isEmpty()) {
             return "Пријава није пронађена.";
         }
+        Report report = foundReport.get();
 
         if (!priority.equals("Низак") && !priority.equals("Средњи") && !priority.equals("Висок")) {
             return "Изаберите један од понуђених приоритета.";
@@ -70,6 +56,9 @@ public class ReportService {
             report.setStatus(status);
             report.setPriority(priority);
             report.setUpdatedAt(LocalDateTime.now());
+            if (!reports.update(report, currentStatus)) {
+                return "Пријава је у међувремену промењена. Освежите страницу.";
+            }
         }
         return null;
     }

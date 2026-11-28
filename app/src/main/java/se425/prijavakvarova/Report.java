@@ -12,6 +12,8 @@ public class Report {
     private LocalDateTime updatedAt;
     private String status = "Пријављено";
     private String priority = "Средњи";
+    private String authorEmail;
+    private String authorName;
 
     public Report(long id, String title, String description, String location, LocalDateTime createdAt) {
         this.id = id;
@@ -24,6 +26,25 @@ public class Report {
 
     public long getId() {
         return id;
+    }
+
+    public String getAuthorEmail() {
+        return authorEmail;
+    }
+
+    public void setAuthorEmail(String authorEmail) {
+        this.authorEmail = authorEmail;
+    }
+
+    public String getAuthorName() {
+        if (authorName == null) {
+            return "Није наведен";
+        }
+        return authorName;
+    }
+
+    public void setAuthorName(String authorName) {
+        this.authorName = authorName;
     }
 
     public String getTitle() {

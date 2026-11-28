@@ -21,8 +21,12 @@ public class ReportService {
         return reports.findById(id);
     }
 
-    public Report create(ReportForm form) {
-        return reports.create(form);
+    public List<Report> findByAuthor(String email) {
+        return reports.findByAuthor(email);
+    }
+
+    public Report create(ReportForm form, String authorEmail) {
+        return reports.create(form, authorEmail);
     }
 
     public synchronized String update(long id, String status, String priority) {

@@ -13,8 +13,9 @@
         <h1 id="welcome-title">Пријава кварова у згради</h1>
         <p>Пријавите квар у заједничким просторијама и пратите његово решавање.</p>
         <div class="actions">
-            <a class="button" th:href="@{/prijave/nova}">Пријави квар</a>
-            <a th:href="@{/prijave}">Прегледај пријаве</a>
+            <a class="button" th:unless="${loggedIn}" th:href="@{/login}">Пријави се</a>
+            <a class="button" th:if="${isResident}" th:href="@{/prijave/nova}">Пријави квар</a>
+            <a th:if="${loggedIn}" th:href="@{/prijave}">Прегледај пријаве</a>
         </div>
     </section>
     <div class="roles">
@@ -25,7 +26,7 @@
         <section aria-labelledby="manager-title">
             <h2 id="manager-title">Управник</h2>
             <p>Управник прегледа пријаве, одређује њихов приоритет и мења статус.</p>
-            <p><a th:href="@{/upravnik}">Управљање пријавама</a></p>
+            <p th:if="${isManager}"><a th:href="@{/upravnik}">Управљање пријавама</a></p>
         </section>
     </div>
 </main>

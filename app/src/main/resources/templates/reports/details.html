@@ -22,6 +22,10 @@
             <dt>Приоритет</dt><dd th:text="${report.priority}"></dd>
             <dt>Време подношења</dt><dd th:text="${report.createdAtText}"></dd>
             <dt>Последња измена</dt><dd th:text="${report.updatedAtText}"></dd>
+            <dt th:if="${managerView == true}">Подносилац пријаве</dt>
+            <dd th:if="${managerView == true}" th:text="${report.authorName}"></dd>
+            <dt th:if="${managerView == true and report.authorEmail != null}">Имејл адреса</dt>
+            <dd th:if="${managerView == true and report.authorEmail != null}" th:text="${report.authorEmail}"></dd>
         </dl>
         <h2>Опис проблема</h2>
         <p class="description" th:text="${report.description}"></p>

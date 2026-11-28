@@ -12,7 +12,6 @@
     <h1>Управљање пријавама</h1>
     <section class="empty-state" th:if="${#lists.isEmpty(reports)}">
         <h2>Нема пријава за приказ</h2>
-        <p>Пријаве се приказују од најновије ка најстаријој.</p>
     </section>
     <div class="report-list" th:unless="${#lists.isEmpty(reports)}">
         <article class="report-card" th:each="report : ${reports}">

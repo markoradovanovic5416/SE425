@@ -23,7 +23,7 @@ public class ReportRepository {
 
     public List<Report> findAll() {
         List<Report> reports = new ArrayList<>();
-        String sql = "SELECT * FROM reports ORDER BY id DESC";
+        String sql = "SELECT r.*, u.full_name FROM reports r LEFT JOIN users u ON r.author_email = u.email ORDER BY r.id DESC";
 
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql);
@@ -38,7 +38,7 @@ public class ReportRepository {
     }
 
     public Optional<Report> findById(long id) {
-        String sql = "SELECT * FROM reports WHERE id = ?";
+        String sql = "SELECT r.*, u.full_name FROM reports r LEFT JOIN users u ON r.author_email = u.email WHERE r.id = ?";
 
         try (Connection connection = dataSource.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
@@ -54,8 +54,25 @@ public class ReportRepository {
         }
     }
 
-    public Report create(ReportForm form) {
-        String sql = "INSERT INTO reports (title, description, location, status, priority, created_at, updated_at) " + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+    public List<Report> findByAuthor(String email) {
+        List<Report> reports = new ArrayList<>();
+        String sql = "SELECT r.*, u.full_name FROM reports r LEFT JOIN users u ON r.author_email = u.email " + "WHERE r.author_email = ? ORDER BY r.id DESC";
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setString(1, email);
+            try (ResultSet results = statement.executeQuery()) {
+                while (results.next()) {
+                    reports.add(readReport(results));
+                }
+            }
+            return reports;
+        } catch (SQLException exception) {
+            throw new IllegalStateException("Није могуће учитати пријаве овог корисника.", exception);
+        }
+    }
+
+    public Report create(ReportForm form, String authorEmail) {
+        String sql = "INSERT INTO reports (title, description, location, status, priority, created_at, updated_at, author_email) " + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
         LocalDateTime now = LocalDateTime.now();
 
         try (Connection connection = dataSource.getConnection();
@@ -67,11 +84,14 @@ public class ReportRepository {
             statement.setString(5, "Средњи");
             statement.setTimestamp(6, Timestamp.valueOf(now));
             statement.setTimestamp(7, Timestamp.valueOf(now));
+            statement.setString(8, authorEmail);
             statement.executeUpdate();
 
             try (ResultSet keys = statement.getGeneratedKeys()) {
                 if (keys.next()) {
-                    return new Report(keys.getLong(1), form.getTitle(), form.getDescription(), form.getLocation(), now);
+                    Report report = new Report(keys.getLong(1), form.getTitle(), form.getDescription(), form.getLocation(), now);
+                    report.setAuthorEmail(authorEmail);
+                    return report;
                 }
                 throw new IllegalStateException("Није добијен идентификатор нове пријаве.");
             }
@@ -101,6 +121,8 @@ public class ReportRepository {
         report.setStatus(results.getString("status"));
         report.setPriority(results.getString("priority"));
         report.setUpdatedAt(results.getTimestamp("updated_at").toLocalDateTime());
+        report.setAuthorEmail(results.getString("author_email"));
+        report.setAuthorName(results.getString("full_name"));
         return report;
     }
 }

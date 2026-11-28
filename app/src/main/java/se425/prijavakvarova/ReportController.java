@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import java.security.Principal;
 
 @Controller
 public class ReportController {
@@ -22,6 +23,14 @@ public class ReportController {
     @GetMapping("/prijave")
     public String list(Model model) {
         model.addAttribute("reports", reports.findAll());
+        model.addAttribute("pageTitle", "Све пријаве");
+        return "reports/list";
+    }
+
+    @GetMapping("/prijave/moje")
+    public String mine(Principal principal, Model model) {
+        model.addAttribute("reports", reports.findByAuthor(principal.getName()));
+        model.addAttribute("pageTitle", "Моје пријаве");
         return "reports/list";
     }
 
@@ -32,7 +41,8 @@ public class ReportController {
     }
 
     @PostMapping("/prijave")
-    public String create(@ModelAttribute ReportForm reportForm, BindingResult errors, RedirectAttributes redirect) {
+    public String create(@ModelAttribute ReportForm reportForm, BindingResult errors,
+                         RedirectAttributes redirect, Principal principal) {
         if (reportForm.getTitle().length() < 5 || reportForm.getTitle().length() > 100) {
             errors.rejectValue("title", "length", "Назив треба да садржи од 5 до 100 знакова.");
         }
@@ -45,7 +55,7 @@ public class ReportController {
         if (errors.hasErrors()) {
             return "reports/form";
         }
-        Report report = reports.create(reportForm);
+        Report report = reports.create(reportForm, principal.getName());
         redirect.addFlashAttribute("success", "Пријава је успешно поднета.");
         return "redirect:/prijave/" + report.getId();
     }

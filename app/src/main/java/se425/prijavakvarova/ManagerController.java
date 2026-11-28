@@ -26,16 +26,14 @@ public class ManagerController {
 
     @GetMapping("/upravnik/prijave/{id}")
     public String details(@PathVariable long id, Model model) {
-        Report report = reports.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+        Report report = reports.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         model.addAttribute("report", report);
         model.addAttribute("managerView", true);
         return "reports/details";
     }
 
     @PostMapping("/upravnik/prijave/{id}")
-    public String update(@PathVariable long id, @RequestParam String status,
-                         @RequestParam String priority, RedirectAttributes redirect) {
+    public String update(@PathVariable long id, @RequestParam String status, @RequestParam String priority, RedirectAttributes redirect) {
         reports.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
         String error = reports.update(id, status, priority);
         if (error != null) {
